@@ -1,0 +1,477 @@
+.timeTrackerContainer {
+  padding: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.sphereLoader {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: conic-gradient(var(--primary-main), var(--secondary-main));
+  animation: rotate 1.5s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.headerLeft h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  color: var(--gray-900);
+}
+
+.headerLeft p {
+  color: var(--gray-600);
+  margin: 0;
+}
+
+.timeStats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.statCard {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  min-width: 140px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.statValue {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-main);
+  margin-bottom: 4px;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+.statLabel {
+  color: var(--gray-600);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Content Layout */
+.trackerContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 1024px) {
+  .trackerContent {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Active Timer Section */
+.activeTimerSection {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.timerCard {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-lg);
+}
+
+.timerCard h3 {
+  font-size: 1.25rem;
+  margin-bottom: 24px;
+  color: var(--gray-900);
+  text-align: center;
+}
+
+.timerDisplay {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0;
+}
+
+.timeCircle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 3px solid var(--primary-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+  50% { box-shadow: 0 0 0 20px rgba(99, 102, 241, 0); }
+}
+
+.timeDigits {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+/* Task Selection */
+.taskSelection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.taskSelect,
+.customInput,
+.notesInput {
+  padding: 12px 16px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.taskSelect:focus,
+.customInput:focus,
+.notesInput:focus {
+  outline: none;
+  border-color: var(--primary-main);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.notesInput {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.taskSelect:disabled,
+.customInput:disabled,
+.notesInput:disabled {
+  background: var(--gray-100);
+  cursor: not-allowed;
+}
+
+/* Timer Controls */
+.timerControls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.startBtn,
+.stopBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  min-width: 200px;
+  justify-content: center;
+}
+
+.startBtn {
+  background: var(--primary-main);
+  color: white;
+}
+
+.startBtn:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.startBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stopBtn {
+  background: var(--error);
+  color: white;
+}
+
+.stopBtn:hover {
+  background: color-mix(in srgb, var(--error) 80%, black);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.currentTaskInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.taskName {
+  font-weight: 500;
+  color: var(--gray-900);
+}
+
+.startTime {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+}
+
+/* Weekly Stats */
+.weeklyStats {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  border: 1px solid var(--gray-200);
+}
+
+.weeklyStats h4 {
+  font-size: 1.125rem;
+  margin-bottom: 20px;
+  color: var(--gray-900);
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 200px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.chartBar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.barFill {
+  width: 100%;
+  background: linear-gradient(to top, var(--primary-light), var(--primary-main));
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+  transition: height 0.3s ease;
+}
+
+.barLabel {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.barValue {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+/* Sessions History */
+.sessionsHistory {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+}
+
+.historyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.historyHeader h3 {
+  font-size: 1.25rem;
+  margin: 0;
+  color: var(--gray-900);
+}
+
+.totalSessions {
+  background: var(--primary-light);
+  color: var(--primary-main);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.sessionsList {
+  max-height: 600px;
+  overflow-y: auto;
+  padding: 0 24px;
+}
+
+.sessionCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--gray-200);
+  transition: background 0.2s ease;
+}
+
+.sessionCard:last-child {
+  border-bottom: none;
+}
+
+.sessionCard:hover {
+  background: var(--gray-50);
+}
+
+.sessionMain {
+  flex: 1;
+}
+
+.sessionMain h4 {
+  font-size: 1.125rem;
+  margin: 0 0 8px 0;
+  color: var(--gray-900);
+}
+
+.sessionDescription {
+  color: var(--gray-600);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.sessionMeta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sessionDuration {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sessionTime {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+}
+
+.sessionDate {
+  background: var(--gray-100);
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+  color: var(--gray-700);
+  font-weight: 500;
+  min-width: 80px;
+  text-align: center;
+}
+
+.noSessions {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--gray-500);
+}
+
+.noSessions svg {
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.noSessions p {
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timeTrackerContainer {
+    padding: 20px;
+  }
+  
+  .header {
+    flex-direction: column;
+  }
+  
+  .timeStats {
+    width: 100%;
+    justify-content: space-around;
+  }
+  
+  .statCard {
+    flex: 1;
+    min-width: 100px;
+  }
+  
+  .timerCard {
+    padding: 24px;
+  }
+  
+  .timeCircle {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .timeDigits {
+    font-size: 2rem;
+  }
+  
+  .startBtn,
+  .stopBtn {
+    min-width: 100%;
+  }
+  
+  .chart {
+    gap: 8px;
+  }
+  
+  .sessionCard {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .sessionDate {
+    align-self: flex-start;
+  }
+}

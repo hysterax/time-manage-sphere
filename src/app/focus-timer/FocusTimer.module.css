@@ -1,0 +1,481 @@
+.timerContainer {
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.loading {
+  text-align: center;
+  padding: 100px;
+  color: var(--gray-600);
+  font-size: 1.125rem;
+}
+
+/* Notification Button */
+.notificationBtn {
+  position: fixed;
+  top: 100px;
+  right: 32px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.2s ease;
+}
+
+.notificationBtn:hover {
+  background: var(--gray-200);
+  transform: translateY(-1px);
+}
+
+/* Timer Content */
+.timerContent {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 1024px) {
+  .timerContent {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Timer Display */
+.timerDisplay {
+  background: white;
+  border-radius: var(--border-radius-xl);
+  padding: 48px;
+  border: 1px solid var(--gray-200);
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.progressRing {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 0 auto 48px;
+}
+
+.progressSvg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timeText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+}
+
+.time {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  letter-spacing: -1px;
+}
+
+.modeLabel {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.cycles {
+  color: var(--gray-600);
+  font-size: 0.95rem;
+  margin: 0;
+  background: var(--gray-100);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* Mode Selection */
+.modeSelector {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.modeButton {
+  padding: 12px 24px;
+  border: 2px solid var(--gray-300);
+  background: white;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.modeButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--mode-color);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.modeButton.active {
+  border-color: var(--mode-color);
+  color: var(--mode-color);
+  background: color-mix(in srgb, var(--mode-color) 5%, white);
+}
+
+.modeButton.active::before {
+  opacity: 0.1;
+}
+
+.modeButton:hover:not(.active) {
+  border-color: var(--gray-400);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Timer Controls */
+.timerControls {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.startButton,
+.pauseButton,
+.resetButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  min-width: 160px;
+  justify-content: center;
+}
+
+.startButton {
+  background: var(--primary-main);
+  color: white;
+}
+
+.startButton:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.pauseButton {
+  background: var(--warning);
+  color: white;
+}
+
+.pauseButton:hover {
+  background: color-mix(in srgb, var(--warning) 80%, black);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.resetButton {
+  background: var(--gray-100);
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+}
+
+.resetButton:hover {
+  background: var(--gray-200);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Task Section */
+.taskSection {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  border: 1px solid var(--gray-200);
+  height: fit-content;
+}
+
+.taskSection h3 {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+  color: var(--gray-900);
+}
+
+.taskInputGroup {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.taskInput {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.taskInput:focus {
+  outline: none;
+  border-color: var(--primary-main);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.addTaskBtn {
+  background: var(--secondary-main);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.addTaskBtn:hover {
+  background: var(--secondary-dark);
+  transform: translateY(-1px);
+}
+
+.currentTask {
+  background: var(--primary-light);
+  padding: 12px 16px;
+  border-radius: var(--border-radius);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.taskLabel {
+  font-weight: 500;
+  color: var(--primary-main);
+  font-size: 0.875rem;
+}
+
+.taskText {
+  flex: 1;
+  color: var(--gray-800);
+  font-size: 0.95rem;
+}
+
+/* Tips */
+.tips {
+  background: var(--gray-50);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--success);
+}
+
+.tips h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: var(--gray-900);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tips ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.tips li {
+  color: var(--gray-700);
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.tips li:last-child {
+  margin-bottom: 0;
+}
+
+/* Sessions Section */
+.sessionsSection {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  border: 1px solid var(--gray-200);
+}
+
+.sessionsSection h3 {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+  color: var(--gray-900);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.sessionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* Custom scrollbar */
+.sessionsList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sessionsList::-webkit-scrollbar-track {
+  background: var(--gray-100);
+  border-radius: 3px;
+}
+
+.sessionsList::-webkit-scrollbar-thumb {
+  background: var(--gray-400);
+  border-radius: 3px;
+}
+
+.sessionItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--gray-50);
+  border-radius: var(--border-radius);
+  transition: all 0.2s ease;
+}
+
+.sessionItem:hover {
+  background: var(--gray-100);
+  transform: translateX(4px);
+}
+
+.sessionMode {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.sessionInfo {
+  flex: 1;
+}
+
+.sessionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.sessionTask {
+  font-weight: 500;
+  color: var(--gray-900);
+  font-size: 0.95rem;
+}
+
+.sessionTime {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+}
+
+.sessionMeta {
+  display: flex;
+  gap: 12px;
+}
+
+.sessionDuration,
+.sessionCycle {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.sessionDuration {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.sessionCycle {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary-main);
+}
+
+.noSessions {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--gray-500);
+  border: 2px dashed var(--gray-300);
+  border-radius: var(--border-radius);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timerContainer {
+    padding: 20px;
+  }
+  
+  .timerDisplay {
+    padding: 32px 24px;
+  }
+  
+  .progressRing {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .time {
+    font-size: 3rem;
+  }
+  
+  .timerControls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .startButton,
+  .pauseButton,
+  .resetButton {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .taskInputGroup {
+    flex-direction: column;
+  }
+  
+  .notificationBtn {
+    position: static;
+    margin-bottom: 20px;
+    align-self: flex-start;
+  }
+}
